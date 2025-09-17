@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  logto:
+    image: ghcr.io/logto-io/logto:latest
+    ports:
+      - '3001:3001'
+      - '3002:3002'
+    environment:
+      DB_URL: $DATABASE_URL
+      ENDPOINT: https://auth.boyar.app
+      ADMIN_ENDPOINT: https://auth-admin.boyar.app
+      PORT: 3001
+      ADMIN_PORT: 3002
+      TRUST_PROXY_HEADER: 1
+    restart: unless-stopped

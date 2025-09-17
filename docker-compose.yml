@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  logto:
+    image: ghcr.io/logto-io/logto:latest
+    ports:
+      - '3001:3001'
+      - '3002:3002'
+    environment:
+      DB_URL: $DB_URL
+      ENDPOINT: https://auth.boyar.app
+      ADMIN_ENDPOINT: https://auth-admin.boyar.app
+      PORT: 3001
+      ADMIN_PORT: 3002
+      SECRET_VAULT_KEK: $SECRET_VAULT_KEK
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:14-alpine
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_DB: logto
+      POSTGRES_USER: logto
+      POSTGRES_PASSWORD: $POSTGRES_PASSWORD
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

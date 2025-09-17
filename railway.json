@@ -1,0 +1,30 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "project": {
+    "name": "logto-auth"
+  },
+  "services": {
+    "logto": {
+      "image": "ghcr.io/logto-io/logto:latest",
+      "port": 3001,
+      "adminPort": 3002,
+      "environments": {
+        "production": {
+          "variables": {
+            "DB_URL": "${{ Postgres.connectionUrl }}",
+            "ENDPOINT": "https://auth.boyar.app",
+            "ADMIN_ENDPOINT": "https://auth-admin.boyar.app",
+            "PORT": "3001",
+            "ADMIN_PORT": "3002",
+            "TRUST_PROXY_HEADER": "1"
+          }
+        }
+      }
+    }
+  },
+  "databases": {
+    "Postgres": {
+      "engine": "postgresql"
+    }
+  }
+}
